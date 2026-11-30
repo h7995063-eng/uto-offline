@@ -42,11 +42,6 @@ jobs:
       - name: Add Android platform
         run: cordova platform add android
 
-      - name: Force Gradle 8.7 wrapper
-        run: |
-          cd platforms/android
-          gradle wrapper --gradle-version 8.7 --no-daemon
-
       - name: Build APK
         run: cordova build android --release -- --packageType=apk
 
