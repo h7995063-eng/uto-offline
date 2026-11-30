@@ -508,6 +508,33 @@ function matchCard(t,m,label){
     ${teamRow(t,m.b,m.sb,won&&m.winner===m.b,m.done&&m.winner!==m.b&&m.winner!==null)}
     ${foot}${byeTxt}</div>`;
 }
+function savePngToDownloads(dataUrl, filename){
+  try {
+    if(!window.cordova || !window.resolveLocalFileSystemURL){ return false; }
+    const base64 = dataUrl.split(',')[1];
+    const bin = atob(base64);
+    const arr = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    const blob = new Blob([arr], {type:'image/png'});
+    const reader = new FileReader();
+    reader.onloadend = function(){
+      const b64 = reader.result.split(',')[1];
+      window.resolveLocalFileSystemURL(cordova.file.externalRootDirectory, function(root){
+        root.getDirectory('Download', {create:true}, function(dir){
+          dir.getFile(filename, {create:true}, function(fe){
+            fe.createWriter(function(w){
+              w.onwriteend = function(){ toast('Сохранено в Download ✓'); };
+              w.onerror = function(){ toast('Ошибка записи'); };
+              w.write(new Blob([atob(b64)], {type:'image/png'}));
+            });
+          });
+        });
+      });
+    };
+    reader.readAsDataURL(blob);
+    return true;
+  } catch(e){ console.error(e); return false; }
+}
 function downloadPNG(tid){
   const t = tourById(tid);
   if(!t){ toast("Нет турнира"); return; }
@@ -546,21 +573,23 @@ function downloadPNG(tid){
             toast('Отправлено в бот ✓');
             if(tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
           } else {
-            const a=document.createElement('a');
-            a.href=reader.result;
-            a.download='UTO_'+(t.name||'tournament').replace(/[^\w\-]+/g,'_')+'.png';
+            const fname='UTO_'+(t.name||'tournament').replace(/[^\w\-]+/g,'_')+'.png';
+            if(!savePngToDownloads(reader.result, fname)){
+              const a=document.createElement('a'); a.href=reader.result; a.download=fname;
+              document.body.appendChild(a); a.click();
+              setTimeout(()=>document.body.removeChild(a),300);
+              toast('Скачано локально');
+            }
+          }
+        }).catch(function(){
+          setLbl(orig);
+          const fname='UTO_'+(t.name||'tournament').replace(/[^\w\-]+/g,'_')+'.png';
+          if(!savePngToDownloads(reader.result, fname)){
+            const a=document.createElement('a'); a.href=reader.result; a.download=fname;
             document.body.appendChild(a); a.click();
             setTimeout(()=>document.body.removeChild(a),300);
             toast('Скачано локально');
           }
-        }).catch(function(){
-          setLbl(orig);
-          const a=document.createElement('a');
-          a.href=reader.result;
-          a.download='UTO_'+(t.name||'tournament').replace(/[^\w\-]+/g,'_')+'.png';
-          document.body.appendChild(a); a.click();
-          setTimeout(()=>document.body.removeChild(a),300);
-          toast('Скачано локально');
         });
       };
       reader.readAsDataURL(blob);
