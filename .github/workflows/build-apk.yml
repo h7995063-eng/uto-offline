@@ -20,11 +20,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install build-tools 33.0.2
-        run: sdkmanager "build-tools;33.0.2" "platforms;android-33"
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "build-tools;33.0.2" "platforms;android-33"
 
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v3
