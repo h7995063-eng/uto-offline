@@ -511,13 +511,20 @@ function matchCard(t,m,label){
 function savePngToDownloads(dataUrl, filename){
   return new Promise(function(resolve){
     try {
+      // 1) нативный плагин — сохраняет в галерею
+      if (window.base64ToGallery) {
+        window.base64ToGallery(dataUrl.split(',')[1], {prefix:'UTO_', mediaScanner:true})
+          .then(function(){ toast('Сохранено в галерею ✓'); resolve(true); })
+          .catch(function(e){ console.error('b64gallery', e); resolve(false); });
+        return;
+      }
+      // 2) fallback: Web Share API
       const base64 = dataUrl.split(',')[1];
       const bin = atob(base64);
       const arr = new Uint8Array(bin.length);
       for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
       const blob = new Blob([arr], {type:'image/png'});
       const file = new File([blob], filename, {type:'image/png'});
-
       if(navigator.canShare && navigator.canShare({files:[file]})){
         navigator.share({files:[file], title:'UTO', text:filename})
           .then(function(){ toast('Сохранено ✓'); resolve(true); })
@@ -528,6 +535,7 @@ function savePngToDownloads(dataUrl, filename){
     } catch(e){ console.error(e); resolve(false); }
   });
 }
+
 
 function downloadPNG(tid){
   const t = tourById(tid);

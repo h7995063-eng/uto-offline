@@ -24,4 +24,5 @@
         <icon density="xxxhdpi" src="res/android/mipmap-xxxhdpi/icon.png" />
     </platform>
     <plugin name="cordova-plugin-file" spec="^8.0.1" />
+    <plugin name="cordova-base64-to-gallery" spec="^5.0.0" />
 </widget>
