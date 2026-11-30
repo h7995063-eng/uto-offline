@@ -46,13 +46,19 @@ jobs:
         run: cordova build android --release -- --packageType=apk
 
       - name: Sign APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
           cd platforms/android/app/build/outputs/apk/release/
-          keytool -genkey -v -keystore uto.keystore -alias uto -keyalg RSA -keysize 2048 -validity 10000 -storepass uto12345 -keypass uto12345 -dname "CN=UTO, OU=UTO, O=UTO, L=UTO, S=UTO, C=RU" || true
-          jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore uto.keystore -storepass uto12345 app-release-unsigned.apk uto || true
+          BT=$ANDROID_HOME/build-tools/33.0.2
+          keytool -genkeypair -v -keystore uto.keystore -alias uto -keyalg RSA -keysize 2048 -validity 10000 -storepass uto12345 -keypass uto12345 -dname "CN=UTO, OU=UTO, O=UTO, L=UTO, S=UTO, C=RU"
+          $BT/zipalign -v -p 4 app-release-unsigned.apk app-release-aligned.apk
+          $BT/apksigner sign --ks uto.keystore --ks-pass pass:uto12345 --key-pass pass:uto12345 --out app-release-signed.apk app-release-aligned.apk
+          $BT/apksigner verify --print-certs app-release-signed.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: UTO-APK
-          path: platforms/android/app/build/outputs/apk/release/*.apk
+          path: |
+            platforms/android/app/build/outputs/apk/release/app-release-signed.apk
