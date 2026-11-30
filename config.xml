@@ -4,6 +4,7 @@
     <description>Ultimate Tournament Organization</description>
     <author email="uto@local" href="#">UTO</author>
     <content src="index.html" />
+    <icon src="res/android/mipmap-xxxhdpi/icon.png" />
     <access origin="*" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
@@ -14,4 +15,13 @@
     <preference name="StatusBarOverlaysWebView" value="true" />
     <preference name="StatusBarBackgroundColor" value="#05060a" />
     <preference name="StatusBarStyle" value="lightcontent" />
+    <platform name="android">
+        <icon density="ldpi"    src="res/android/mipmap-ldpi/icon.png" />
+        <icon density="mdpi"    src="res/android/mipmap-mdpi/icon.png" />
+        <icon density="hdpi"    src="res/android/mipmap-hdpi/icon.png" />
+        <icon density="xhdpi"   src="res/android/mipmap-xhdpi/icon.png" />
+        <icon density="xxhdpi"  src="res/android/mipmap-xxhdpi/icon.png" />
+        <icon density="xxxhdpi" src="res/android/mipmap-xxxhdpi/icon.png" />
+    </platform>
+    <plugin name="cordova-plugin-file" spec="^8.0.1" />
 </widget>
