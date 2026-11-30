@@ -15,12 +15,20 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
       - name: Install Cordova
         run: npm install -g cordova
       - name: Install deps
         run: npm install
       - name: Add Android platform
         run: cordova platform add android
+      - name: Force Gradle 8.7 wrapper
+        run: |
+          cd platforms/android
+          gradle wrapper --gradle-version 8.7
       - name: Build APK
         run: cordova build android --release -- --packageType=apk
       - name: Sign APK
