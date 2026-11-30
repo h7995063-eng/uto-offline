@@ -1,0 +1,19 @@
+{
+  "name": "uto",
+  "displayName": "UTO",
+  "version": "1.0.0",
+  "description": "UTO Tournament Organization",
+  "main": "index.js",
+  "author": "UTO",
+  "license": "MIT",
+  "dependencies": {
+    "cordova-android": "^12.0.1",
+    "cordova-plugin-statusbar": "^3.0.0"
+  },
+  "cordova": {
+    "platforms": ["android"],
+    "plugins": {
+      "cordova-plugin-statusbar": {}
+    }
+  }
+}
