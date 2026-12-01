@@ -1121,6 +1121,13 @@ function showTour(id){CUR=id;TAB="bracket";renderTour();window.scrollTo(0,0)}
 /* ================= старт ================= */
 resetForm();
 showList();
+
+// --- Cordova init ---
+document.addEventListener('deviceready', function(){
+  const saver = window.imageSaver || (window.cordova && cordova.plugins && cordova.plugins.imageSaver);
+  console.log('[UTO] deviceready, imageSaver:', !!saver);
+  window.__utoSaver = saver;
+}, false);
 </script>
 </body>
 </html>
