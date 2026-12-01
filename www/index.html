@@ -512,10 +512,11 @@ function savePngToDownloads(dataUrl, filename){
   return new Promise(function(resolve){
     try {
       // 1) нативный плагин — сохраняет в галерею
-      if (window.cordova && cordova.base64ToGallery) {
-        cordova.base64ToGallery(dataUrl.split(',')[1], {prefix:'UTO_', mediaScanner:true},
+      if (window.imageSaver && window.imageSaver.saveBase64Image) {
+        window.imageSaver.saveBase64Image(
+          {data: dataUrl.split(',')[1], prefix: 'UTO_', mediaScanner: true, format: 'PNG'},
           function(){ toast('Сохранено в галерею ✓'); resolve(true); },
-          function(e){ console.error('b64gallery', e); resolve(false); });
+          function(e){ console.error('saveImageGallery', e); resolve(false); });
         return;
       }
       // 2) fallback: Web Share API
